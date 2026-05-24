@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>BFM Movies</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <div id="authScreen">
+
+    <div class="authBox">
+
+      <h1>BV MOVIES</h1>
+
+      <input
+        type="text"
+        id="username"
+        placeholder="Username"
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Password"
+      >
+
+      <button onclick="registerUser()">
+        Sign Up
+      </button>
+
+      <button onclick="loginUser()">
+        Login
+      </button>
+
+      <p id="authMessage"></p>
+
+    </div>
+
+  </div>
+
+
+
+
+  <div id="app">
+
+   
+
+    <header id="navbar">
+
+      <div class="logo">
+        BFM Movies
+      </div>
+
+      <input
+        type="text"
+        id="search"
+        placeholder="Search movies..."
+      >
+
+      <div class="navRight">
+
+        <button onclick="openRoom('about')">
+          About
+        </button>
+
+        <button onclick="openRoom('help')">
+          Help
+        </button>
+
+        <button onclick="openRoom('contact')">
+          Contact
+        </button>
+
+        <button onclick="logoutUser()">
+          Logout
+        </button>
+
+      </div>
+
+    </header>
+
+    <div id="movieGrid"></div>
+
+    <div id="playerContainer">
+
+      <div id="playerTop">
+
+        <div class="playerMovieInfo">
+
+          <img
+            id="miniPoster"
+            src=""
+          >
+
+          <div>
+
+            <h5 id="movieTitle">
+              Movie Title
+            </h5>
+
+            <p>
+              <h6>BFM Movies</h6>
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="playerButtons">
+
+          <button onclick="fullscreenPlayer()">
+            Fullscreen
+          </button>
+
+          <button onclick="closePlayer()">
+            cancel
+          </button>
+
+        </div>
+
+      </div>
+
+      <video
+        id="player"
+        controls
+        autoplay
+        preload="auto"
+      ></video>
+
+    </div>
+
+
+    <div class="room" id="aboutRoom">
+
+      <button
+        class="closeBtn"
+        onclick="closeRooms()"
+      >
+        ✕
+      </button>
+
+      <h1>ABOUT</h1>
+      <p>
+        <p><strong><h2>1. Purpose of BFM Movies</h2></strong></p>
+          <p>To display movie posters in a clean modern layout</p>
+          <p>To allow users to search movies instantly</p>
+          <p>To play movies immediately when clicked</p>
+          <p>To create a smooth and distraction-free experience</p>
+          <p>To practice front-end web development skills</p>
+          <p><strong><h2>2. Technologies Used</h2></strong></p>
+          <p>I used three main technologies:</p>
+          <p>HTML --------- Structure of the website</p>
+          <p>CSS ---------- Design and styling</p>
+          <p>JavaScript ----- Functionality and interactivity</p>
+          <p>I used VS Code as the code editor.</p>
+
+
+
+      </p>
+
+    </div>
+
+
+    <div class="room" id="helpRoom">
+
+      <button
+        class="closeBtn"
+        onclick="closeRooms()"
+      >
+        ✕
+      </button>
+
+      <h1>HELP</h1>
+      <p>
+       <strong>How to Use BFM Movies</strong> 
+       <p>The website starts with a login system.</p>
+       <p>Users can:</p>
+       <p>1. Register</p>
+       <p>2. Login</p>
+       <p>Access the movie platform</p>
+      </p>
+
+      <p>
+        Search movies instantly.
+      </p>
+
+      <p>
+        Click posters to play.
+      </p>
+
+      <p>
+        Use fullscreen for cinema mode.
+      </p>
+
+    </div>
+
+    <div class="room" id="contactRoom">
+
+      <button
+        class="closeBtn"
+        onclick="closeRooms()"
+      >
+        ✕
+      </button>
+
+      <h1>CONTACT</h1>
+
+      <p>Email:bbonaventure744@gmail.com</p>
+      <p>
+       Phone 📞: +250 792 148 515 
+      </p>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#161616;
+  color:white;
+  font-family:Arial;
+  overflow-x:hidden;
+}
+
+::-webkit-scrollbar{
+  width:0;
+}
+
+
+
+#authScreen{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:black;
+  z-index:9999;
+}
+
+
+
+.authBox{
+
+  width:320px;
+
+  padding:40px;
+
+  border-radius:16px;
+
+  background:
+    rgba(20,20,20,.96);
+
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+
+  text-align:center;
+}
+
+
+.authBox h1{
+  letter-spacing:4px;
+}
+
+
+.authBox input,
+.authBox button{
+
+  padding:14px;
+
+  border:none;
+  outline:none;
+
+  border-radius:100px;
+}
+
+
+.authBox input{
+  background:#111;
+  color:white;
+}
+
+
+.authBox button{
+  background:rgb(47, 119, 228);
+  color:white;
+  cursor:pointer;
+}
+
+
+
+#app{
+  display:none;
+}
+
+
+
+#navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:70px;
+  background:#0f0f0f;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 25px;
+  z-index:5000;
+  border-bottom:1px solid #222;
+}
+
+.logo{
+  font-size:28px;
+  font-weight:bold;
+  color:#ff2d55;
+}
+
+#search{
+  width:35%;
+  padding:12px;
+  border:none;
+  outline:none;
+  border-radius:30px;
+  background:#1f1f1f;
+  color:white;
+}
+
+.navRight{
+  display:flex;
+  gap:12px;
+}
+
+.navRight button{
+  padding:10px 15px;
+  border:none;
+  border-radius:10px;
+  background:#1f1f1f;
+  color:white;
+  cursor:pointer;
+}
+
+
+
+#movieGrid{
+  display:grid;
+  grid-template-columns:
+  repeat(auto-fill,minmax(300px,1fr));
+
+  gap:20px;
+
+  padding:100px 20px 20px;
+}
+
+.movieCard{
+  cursor:pointer;
+}
+
+.thumbnail{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:18px;
+  transition:0.3s;
+}
+
+.thumbnail:hover{
+  transform:scale(1.03);
+}
+
+.movieInfo{
+  display:flex;
+  margin-top:12px;
+  gap:12px;
+}
+
+.profilePic{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.textInfo h6{
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.textInfo p{
+  color:#eee4e4;
+  font-size:9px;
+}
+
+.progressBar{
+  height:4px;
+  background:#3003f7;
+  border-radius:20px;
+  margin-top:8px;
+}
+
+
+
+#playerContainer{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:650px;
+  height:400px;
+  background:#0f0f0f;
+  border-radius:30px;
+  overflow:hidden;
+  display:none;
+  flex-direction:column;
+  z-index:7000;
+  box-shadow:0 0 40px rgba(0,0,0,0.8);
+  border: 10px solid rgba(0,0,0,0.8);
+}
+
+#playerTop{
+  height:50px;
+  background:#0f0f0f;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 20px;
+}
+
+.playerMovieInfo{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+#miniPoster{
+  width:60px;
+  height:60px;
+  border-radius:12px;
+  object-fit:cover;
+  border-radius: 100px;
+}
+
+.playerButtons{
+  display:flex;
+  gap:10px;
+  border-radius: 100px;
+}
+
+.playerButtons button{
+  padding:10px 15px;
+  border:none;
+  border-radius:10px;
+  background:#3b2b81;
+  color:rgb(15, 167, 10);
+  cursor:pointer;
+}
+
+#player{
+  width:100%;
+  height:100%;
+  background:black;
+  color:white;
+}
+
+
+.room{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.95);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  z-index:9000;
+}
+
+.room h1{
+  margin-bottom:20px;
+}
+
+.room p{
+  margin:10px 0;
+}
+
+.closeBtn{
+  position:absolute;
+  top:20px;
+  right:20px;
+  width:45px;
+  height:45px;
+  border:none;
+  border-radius:50%;
+  background:red;
+  color:rgb(255, 255, 255);
+  font-size:18px;
+  cursor:pointer;
+}
+
+
+
+@media(max-width:900px){
+
+  .authContainer{
+    width:95%;
+    flex-direction:column;
+    height:auto;
+  }
+
+  .authLeft,
+  .authRight{
+    width:100%;
+    clip-path:none;
+  }
+
+  #search{
+    width:45%;
+  }
+
+  #movieGrid{
+    grid-template-columns:
+    repeat(auto-fill,minmax(180px,1fr));
+  }
+
+  #playerContainer{
+    width:95%;
+    height:320px;
+    right:2.5%;
+  }
+}
